@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo Interativo Pro - UX/UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #4f46e5;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --glass: rgba(30, 41, 59, 0.9);
+        }
+
+        body { 
+            background-color: var(--bg-body); 
+            font-family: 'Inter', sans-serif; 
+            color: var(--text-main);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0 100px;
+            position: relative;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .main-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-top: -60px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .main-card.visible { opacity: 1; transform: translateY(0); }
+
+        .sidebar { background: rgba(0,0,0,0.02); border-right: 1px solid var(--border); padding: 40px; }
+        .content-area { padding: 40px; }
+
+        .skill-tag {
+            background: var(--bg-body);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .skill-tag:hover { border-color: var(--primary); color: var(--primary); transform: scale(1.05); }
+
+        /* Estilo para destaque de filtro via JS */
+        .skill-active { background: var(--primary) !important; color: white !important; border-color: var(--primary); }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero-section text-center">
+    <div class="theme-switch" id="themeToggle" title="Alternar Modo Escuro">
+        <i class="fas fa-moon"></i>
+    </div>
+    <div class="container">
+        <h1 class="fw-bold display-5">Seu Nome</h1>
+        <p class="lead opacity-75">Biomedicina | Business Administration | Full Stack Developer</p>
+    </div>
+</section>
+
+<main class="container mb-5">
+    <div class="main-card" id="resumeCard">
+        <div class="row g-0">
+            <aside class="col-lg-4 sidebar text-center text-lg-start">
+                <div class="mb-5">
+                    <h5 class="fw-bold mb-4 text-primary">Habilidades</h5>
+                    <div id="skillContainer" class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+                        <span class="skill-tag" data-cat="dev">HTML5</span>
+                        <span class="skill-tag" data-cat="dev">CSS3</span>
